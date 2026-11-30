@@ -40,20 +40,6 @@ export default async function UserReviews({
     }
     
     return (
-<<<<<<< HEAD
-        <>
-            <div className="relative mx-auto flex max-w-[1240px] flex-col gap-[22px] pt-[72px] text-[#FCF3E5]">
-                <div className="grid grid-cols-1 md:grid-cols-3">
-                    {reviews.map((review) => (
-                        <div key={review.id} className="p-5 w-100">
-                        <p className="text-black">{review.Books?.name}</p>
-                        <p className="text-sm text-gray-500">Skrevet av {review.profiles?.display_name}</p>
-                        <p className="min-h-30 w-full bg-white text-sm text-black">{review.review}</p>
-
-                        <DisplayStarRating value={review.rating} />
-                        <DisplaySpiceRating value={review.spice} />
-                        </div>
-=======
         <main className="min-h-screen bg-[#E2D9D0] px-5 py-10 text-[#331F2E] sm:px-8 sm:py-14">
             <div className="mx-auto max-w-5xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#A9533D]">Community</p>
@@ -71,7 +57,6 @@ export default async function UserReviews({
                                 </>
                             ) : null}
                         </article>
->>>>>>> c55a3194078f5444cf0787bbf962fce5dba7a547
                     ))}
                 </div>
                 {(!reviews || reviews.length === 0) && <p className="mt-6 text-[#594653]">Ingen vurderinger ennå.</p>}
