@@ -52,15 +52,23 @@ export default async function Events({
         <div className="stars stars-slow" aria-hidden="true" />
 
         {/* Events */}
-        <div className="w-125 mx-auto p-10">
+        <div className="w-100 mx-auto p-10">
           {events?.map((event) => (
             <form
               key={event.id}
               action={registerForEvent}
               className="ml-10 w-full rounded bg-white rounded-lg shadow-sm p-5"
             >
-              {/* Show the event's title separately from its longer description. */}
-              <h1 className="text-2xl">{event.title?.trim() || event.description}</h1>
+              {/* Tittel og kategori*/}
+              <div className="flex">
+                <h1 className="text-2xl">{event.title?.trim()}</h1>
+                
+                <div className="font-bold bg-[#F6DCE8] text-center text-[#85597A] rounded-xl mt-1 px-2 ml-auto">
+                {event.category}
+                </div>
+              </div>
+
+
               {event.title?.trim() && event.description && event.title !== event.description && (
                 <p>{event.description}</p>
               )}
@@ -73,13 +81,6 @@ export default async function Events({
                 name="eventId"
                 value={event.id}
               />
-
-              <br />
-
-              {/* Event category */}
-              <div className="font-bold bg-[#F6DCE8] text-center text-[#85597A] p-2 rounded-xl w-23">
-                {event.category}
-              </div>
 
               <br />
 
@@ -104,14 +105,13 @@ export default async function Events({
               />
 
               {/* Registration */}
-              Meld deg på her:
-              <br />
 
               <button
                 type="submit"
-                className="mx-auto block w-20 bg-gray-500 text-center"
+                className="mx-auto text-center block rounded bg-[#5C3C54] px-3 text-[#FCF3E5] transition-colors
+                hover:bg-[#331F2E]"
               >
-                + Send inn
+                + Meld deg på her!
               </button>
             </form>
           ))}
