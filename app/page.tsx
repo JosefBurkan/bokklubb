@@ -72,10 +72,7 @@ export default async function Home() {
             ))}
           </div>
 
-          <div
-            href="/book-of-the-month"
-            className="group flex h-100 w-80 shrink-0 flex-col rounded-lg bg-[#E3CDDD] p-8"
-          >
+          <div className="group flex h-100 w-80 shrink-0 flex-col rounded-lg bg-[#E3CDDD] p-8">
             <p>Gode bøker,</p>
             <p>Bedre dager</p>
             <p>🦋</p>

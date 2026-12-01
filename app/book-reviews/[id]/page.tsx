@@ -28,7 +28,7 @@ export default async function ReadReviews({
         );
     }
 
-    if (reviews.length === 0)
+    if ((reviews?.length ?? 0) === 0)
     {
         console.log("her er det ingen reviews")  
     }

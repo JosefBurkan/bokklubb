@@ -18,15 +18,19 @@ export default async function Manedens_Bok() {
     
     const { data: { user } } = await supabase.auth.getUser();
 
-    function calculateAverage(arr, type) {
+    function calculateAverage(
+        arr: { rating: number | null; spice: number | null }[] | null,
+        type: "rating" | "spice"
+    ): number {
+        if (!arr?.length) return 0;
         let sum = 0;
         for (let i = 0; i < arr.length; i++) {
-            sum += arr[i][type];
+            sum += arr[i][type] ?? 0;
         }
         return sum / arr.length;
     }
 
-    const roundToHalf = (num) => Math.round(num * 2) / 2;
+    const roundToHalf = (num: number) => Math.round(num * 2) / 2;
     
     // Navnet til brukeren man er logget inn på
     const displayName = user?.user_metadata?.name;
@@ -94,8 +98,8 @@ export default async function Manedens_Bok() {
         .eq("book_id", book.id)
     
     // Kalkuler snittet av alle vurderingene
-    const averageRating = calculateAverage(reviews, "rating");
-    const averageSpice = calculateAverage(reviews, "spice");
+    const averageRating = calculateAverage(reviews ?? [], "rating");
+    const averageSpice = calculateAverage(reviews ?? [], "spice");
 
     // Rund snittet til hele eller halve verdier så det skal passe stjernene
     const averageRatingRounded = roundToHalf(averageRating)
@@ -161,23 +165,20 @@ export default async function Manedens_Bok() {
                 Community reviews 📖
             </p>
                     
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="p-5 w-100">
-                        <p className="text-sm text-gray-500">Skrevet av {bestReview.profiles?.display_name}</p>
-                        <p className="min-h-30 w-full bg-white text-sm">{bestReview.review}</p>
-
-                        <DisplayStarRating value={bestReview.rating} />
-                        <DisplaySpiceRating value={bestReview.spice} />
-                    </div>
-                        
-                    <div className="p-5 w-100">
-                        <p className="text-sm text-gray-500">Skrevet av {worstReview.profiles?.display_name}</p>
-                        <p className="min-h-30 w-full bg-white text-sm">{worstReview.review}</p>
-
-                        <DisplayStarRating value={worstReview.rating} />
-                        <DisplaySpiceRating value={worstReview.spice} />
-                    </div>
-            </div>
+            {bestReview ? (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {[bestReview, ...(worstReview && worstReview.id !== bestReview.id ? [worstReview] : [])].map((review) => (
+                        <div key={review.id} className="p-5 w-100">
+                            <p className="text-sm text-gray-500">Skrevet av {review.profiles?.display_name ?? "Bokklubbmedlem"}</p>
+                            <p className="min-h-30 w-full bg-white text-sm">{review.review}</p>
+                            {typeof review.rating === "number" && <DisplayStarRating value={review.rating} />}
+                            {typeof review.spice === "number" && <DisplaySpiceRating value={review.spice} />}
+                        </div>
+                    ))}
+                </div>
+            ) : (
+                <p className="text-gray-600">Ingen anmeldelser ennå.</p>
+            )}
                     
             <div className="grid grid-cols-1">
                 

@@ -11,7 +11,7 @@ const VALID_CATEGORIES = [
 
 
 // GET /api/events/[id]
-export async function events(
+export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {

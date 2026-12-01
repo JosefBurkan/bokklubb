@@ -1,5 +1,6 @@
 'use server'
 
+import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { createClient } from "@/supabase/server";
 import { revalidatePath } from "@/node_modules/next/cache";
@@ -7,9 +8,10 @@ import { revalidatePath } from "@/node_modules/next/cache";
 export default async function registerForEvent(formdata: FormData)
 {
     const cookieStore = await cookies();
-    const supabase = await createClient(cookieStore)
+    const supabase = createClient(cookieStore)
 
     const { data: { user } } = await supabase.auth.getUser();        
+    if (!user) redirect("/login");
 
     const id = formdata.get("eventId") as string
 
@@ -21,7 +23,12 @@ export default async function registerForEvent(formdata: FormData)
     user.user_metadata?.name ??
     "Bokklubbmedlem";
 
-    let userName = user?.display_name ?? username;
+    const { data: profile } = await supabase
+        .from("profiles")
+        .select("display_name")
+        .eq("id", user.id)
+        .maybeSingle();
+    const userName = profile?.display_name || username;
 
     console.log(userName)
 
