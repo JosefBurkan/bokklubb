@@ -9,18 +9,9 @@ export default async function addReview(formData: FormData) {
     const cookieStore = await cookies();
     const supabase = await createClient(cookieStore)
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
 
-    const username =
-    user.user_metadata?.preferred_username ??
-    user.user_metadata?.user_name ??
-    user.user_metadata?.username ??
-    user.user_metadata?.full_name ??
-    user.user_metadata?.name ??
-    "Bokklubbmedlem";
-
-    let userName = user?.display_name ?? username;
-
+    if (authError || !user) redirect("/login");
 
     const r_review = formData.get('review') as String
     const r_rating = formData.get('rating') as String
@@ -32,7 +23,6 @@ export default async function addReview(formData: FormData) {
             review: r_review,
             user_id: user.id,
             book_id: 1,
-            made_by: userName,
             rating: r_rating,
             spice: r_spice
         });
@@ -47,6 +37,6 @@ export default async function addReview(formData: FormData) {
     console.log(book_reviews)
 
 
-    redirect('book-of-the-month')
+    redirect('/book-of-the-month')
 
 }
