@@ -48,16 +48,16 @@ export default async function prevBooksOfTheMonth() {
                 Dette har vi lest sammen
             </h1>
 
-            <div className="mx-auto grid max-w-[1400px] grid-cols-1 justify-items-center gap-6 p-4 md:grid-cols-2 md:gap-10 md:p-10">
-    {books?.map((book) => {
-        const bestReview = reviews
-            ?.filter((r) => r.book_id === book.id)
-            .sort((a, b) => b.rating - a.rating)[0];
+            <div className="mx-auto grid max-w-[1300px] grid-cols-1 justify-items-center gap-6 p-4 md:p-10 xl:grid-cols-2 xl:gap-10">
+                 {books?.map((book) => {
+                const bestReview = reviews
+                    ?.filter((r) => r.book_id === book.id)
+                    .sort((a, b) => b.rating - a.rating)[0];
 
         return (
             <div
                 key={book.id}
-                className="w-full max-w-md rounded-2xl bg-white p-4 md:w-150 md:max-w-none"
+                className="w-full max-w-150 rounded-2xl bg-white p-4"
             >
                 {/* Bok-info: stablet på mobil, side om side fra sm og opp */}
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-0">
@@ -89,8 +89,8 @@ export default async function prevBooksOfTheMonth() {
                     </Link>
                 </div>
 
-                <div className="mt-5 flex flex-col items-stretch gap-4 md:flex-row md:items-start">
-                    <div className="w-full rounded-lg bg-[#FCF3E5] p-4 md:h-35 md:w-70">
+                <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-stretch">
+                    <div className="w-full flex-1 rounded-lg bg-[#FCF3E5] p-4 sm:min-h-35">
                         <div>
                             <p className="inline-block rounded-2xl bg-[#F6DCE8] px-3 py-1 font-bold text-[#85597A]">
                                 elsket den
@@ -110,16 +110,16 @@ export default async function prevBooksOfTheMonth() {
                         )}
                     </div>
 
-                    <div className="w-full rounded-lg bg-[#FCF3E5] p-4 md:h-35 md:w-70">
+                    <div className="w-full flex-1 rounded-lg bg-[#FCF3E5] p-4 sm:min-h-35">
                         <p className="inline-block rounded-2xl bg-[#E9E1E5] px-3 py-1 font-bold text-[#85597A]">
                             ikke for meg
                         </p>
                     </div>
                 </div>
             </div>
-        );
-    })}
-</div>
+                );
+            })}
+        </div>
         </div>
     );
 }
