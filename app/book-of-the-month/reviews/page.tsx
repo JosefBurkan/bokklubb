@@ -54,7 +54,7 @@ export default async function reviews()
                 </div>
 
                 {reviews && reviews.length > 0 ? (
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3">
                         {reviews.map((review) => {
                             const name = review.profiles?.display_name ?? "Anonym";
 

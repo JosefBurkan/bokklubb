@@ -31,13 +31,19 @@ export default async function Events({
     // /events?category=Discussion
     const { id } = await params;
 
-    // Start building the Supabase query.
-    let query = supabase
-      .from("eventer")
+    const { data: event } = await supabase
+      .from("events") 
       .select("*")
-      .eq("id", id);
+      .eq("id", id)
+      .single();
 
-    const { data: events, error } = await query;
+
+    // Start building the Supabase query.
+    const { data: registeredUsers, error } = await supabase
+      .from("registeredForEvents")
+      .select("*, profiles(*)")
+      .eq("eventID", id);
+
 
     if (error) {
       console.error(
@@ -53,15 +59,14 @@ export default async function Events({
 
         {/* Events */}
         <div className="w-100 mx-auto p-10">
-          {events?.map((event) => (
-            <form
+          <form
               key={event.id}
               action={registerForEvent}
               className="ml-10 w-full rounded bg-white rounded-lg shadow-sm p-5"
             >
               {/* Tittel og kategori*/}
               <div className="flex">
-                <h1 className="text-2xl">{event.title?.trim()}</h1>
+                <h1 className="text-2xl">{event.title.trim()}</h1>
                 
                 <div className="font-bold bg-[#F6DCE8] text-center text-[#85597A] rounded-xl mt-1 px-2 ml-auto">
                 {event.category}
@@ -88,14 +93,14 @@ export default async function Events({
               Deltakere:
               <br />
 
-              {event.listOfParticipants?.map(
-                (name: string, index: number) => (
-                  <p key={index}>
-                    {name}
-                  </p>
-                )
-              )}
-
+            {registeredUsers?.map((user) => (
+              <div
+                key={user.id}
+                className="pb-1">
+                  {user.profiles.display_name}
+                </div>
+              ))}
+                
               <br />
 
               <input
@@ -114,7 +119,6 @@ export default async function Events({
                 + Meld deg på her!
               </button>
             </form>
-          ))}
         </div>
 
         <div className="text-center">

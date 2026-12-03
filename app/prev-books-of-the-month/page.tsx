@@ -30,7 +30,7 @@ export default async function prevBooksOfTheMonth() {
 
     const { data: reviews } = await supabase
     .from("book_reviews")
-    .select("*")
+    .select("*, profiles(*)")
     .not("review", "is", null)
 
     if (error) {
@@ -57,7 +57,7 @@ export default async function prevBooksOfTheMonth() {
         return (
             <div
                 key={book.id}
-                className="w-full max-w-150 rounded-2xl bg-white p-4"
+                className="w-full max-w-150 rounded-2xl bg-white p-4 shadow-md"
             >
                 {/* Bok-info: stablet på mobil, side om side fra sm og opp */}
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-0">
@@ -102,8 +102,8 @@ export default async function prevBooksOfTheMonth() {
                                 <p className="line-clamp-2 text-[#331F2E]">
                                     {bestReview.review}
                                 </p>
-                                <div className="flex items-center justify-between gap-4 text-sm text-gray-500 md:justify-start md:gap-20">
-                                    {bestReview.made_by}
+                                <div className="flex items-center justify-between gap-4 text-sm text-gray-500 md:justify-start md:gap-15 pt-3">
+                                    {bestReview.profiles?.display_name}
                                     <DisplayStarRating value={bestReview.rating} />
                                 </div>
                             </div>

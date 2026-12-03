@@ -12,7 +12,7 @@ export default async function Home() {
   const supabase = createClient(cookieStore)
 
   const [eventData, bookData] = await Promise.all([
-    supabase.from("eventer").select("*"),
+    supabase.from("events").select("*"),
     supabase.from("Books").select("*").eq("active", true).limit(1),
   ]);
   
@@ -72,7 +72,7 @@ export default async function Home() {
             ))}
           </div>
 
-          <div className="group flex h-100 w-80 shrink-0 flex-col rounded-lg bg-[#E3CDDD] p-8">
+          <div className="group flex h-100 w-80 shrink-0 flex-col rounded-lg bg-[#E3CDDD] p-8 shadow-lg">
             <p>Gode bøker,</p>
             <p>Bedre dager</p>
             <p>🦋</p>

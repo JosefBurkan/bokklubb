@@ -15,7 +15,7 @@ export default function EventCard({ id, title, category, description }: Props) {
 
     return (
         <>
-            <div className="relative h-40 overflow-hidden rounded-t-lg">
+            <div className="relative h-40 overflow-hidden rounded-t-lg shadow-md">
                 <img
                     src="lesetreff-kort.jpg"
                     alt="lesetreff"
