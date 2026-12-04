@@ -23,8 +23,8 @@ export default async function registerForEvent(formdata: FormData)
         .eq("eventID", id)
     
     if (usersError) {
-        console.error("Fetch feilet:", fetchError);
-        throw new Error(fetchError.message);
+        console.error("Fetch feilet:", usersError);
+        throw new Error(usersError.message);
     }
 
     const { data: existing, error: existingError } = await supabase
