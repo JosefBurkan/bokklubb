@@ -40,7 +40,7 @@ export default function Navbar() {
         href="/newsLetter"
         className={linkStyle}>
         
-        Nyheter
+        Magasinet
       </Link>
 
       <Link href="/community" className={linkStyle}>
@@ -51,7 +51,7 @@ export default function Navbar() {
         href="/about"
         className={linkStyle}>
         
-        Om klubben
+        Om LeseLy
       </Link>
 
       <UserStatus />

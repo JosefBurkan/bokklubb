@@ -6,6 +6,8 @@ import { createClient } from "@/supabase/server";
 import EventCard from "./components/EventCard";
 import SpotifyPodcast from "@/app/components/SpotifyPodcast";
 
+import SendMailButton from "./components/sendMailButton";
+
 export default async function Home() {
 
   const cookieStore = await cookies();
@@ -25,27 +27,31 @@ export default async function Home() {
 
     {/* Introduksjon (Logo, overskrift, Mørk bakgrunn)  */}
     <div className="relative min-h-[460px] bg-[#331F2E]">
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-[22px] px-6 pb-20 pt-[72px] text-[#FCF3E5]">
+      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-[22px] px-6 pb-20 pt-[72px] text-[#FCF3E5]">
           
-          <div className="flex items-baseline gap-[26px]">
-              <img src="logo-bue.svg"/>
 
-            <span className="font-['Playfair_Display',serif] text-[clamp(80px,10vw,144px)] leading-none tracking-[-1.5px] text-[#F4C3A8]">
-              Lese
-              <span className="italic tracking-normal text-[#F2C676]">
-                Ly
-              </span>
-            </span>
+        <h1 className="font-['Playfair_Display'] font-normal text-[#F4C3A8] text-[50px]">
+          Et ly å lese i.
+        </h1>
+
+        <p className="m-0 max-w-[420px] text-[19px] text-[#E3CDDD]">
+          For deg som savner det lille rommet der verden kunne vente.
+        </p>
+        
+        <p className="text-[#FFB6C1] text-[13px] translate-y-4">
+          Få leseLy-magasinet gratis, én gang i måneden
+        </p>
+          
+
+        <div>
+            
+        <SendMailButton/>
+            
+          
+        </div>
+            
           </div>
 
-          <h1 className="mt-1 font-normal">
-            Et ly å lese i.
-          </h1>
-
-          <p className="m-0 max-w-[420px] text-[19px] text-[#E3CDDD]">
-            For deg som savner det lille rommet der verden kunne vente.
-          </p>
-        </div>
       </div>
 
       <main className="relative z-10 mx-auto flex max-w-6xl flex-col gap-16 px-6 py-16 md:py-24">
